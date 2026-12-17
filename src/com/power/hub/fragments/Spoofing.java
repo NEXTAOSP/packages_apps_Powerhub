@@ -37,6 +37,7 @@ public class Spoofing extends Fragment {
     private static final int PAGE_INTEGRITY = 0;
     private static final int PAGE_PER_APP = 1;
     private static final int PAGE_HIDDEN = 2;
+    private static final int PAGE_ENV_HIDE = 3;
 
     private int mSegment = PAGE_INTEGRITY;
     private TextView[] mSegmentViews;
@@ -60,7 +61,8 @@ public class Spoofing extends Fragment {
         mSegmentViews = new TextView[] {
                 view.findViewById(R.id.spoof_segment_integrity),
                 view.findViewById(R.id.spoof_segment_per_app),
-                view.findViewById(R.id.spoof_segment_hidden)
+                view.findViewById(R.id.spoof_segment_hidden),
+                view.findViewById(R.id.spoof_segment_env_hide)
         };
         for (int i = 0; i < mSegmentViews.length; i++) {
             final int index = i;
@@ -100,6 +102,9 @@ public class Spoofing extends Fragment {
                 break;
             case PAGE_HIDDEN:
                 page = new HideAppListSettings();
+                break;
+            case PAGE_ENV_HIDE:
+                page = new EnvHideFragment();
                 break;
             case PAGE_INTEGRITY:
             default:
